@@ -314,11 +314,16 @@ function openModal(user) {
   document.getElementById("modal-bg").classList.add("show"); setTimeout(() => document.getElementById("modal-password").focus(), 100);
 }
 function closeModal() { document.getElementById("modal-bg").classList.remove("show"); pendingRecord = null; }
-function confirmPassword() {
+function confirmPassword() 
   if (document.getElementById("modal-password").value !== PASSWORDS[pendingRecord.user]) {
-    document.getElementById("pw-error").style.display = "block"; document.getElementById("modal-password").value = ""; document.getElementById("modal-password").focus(); return;
+    document.getElementById("pw-error").style.display = "block";
+    document.getElementById("modal-password").value = "";
+    document.getElementById("modal-password").focus();
+    return;
   }
-  closeModal(); saveRecord(pendingRecord);
+  const recordToSave = pendingRecord; 
+  closeModal();
+  saveRecord(recordToSave);          
 }
 
 async function saveRecord(rec) {
