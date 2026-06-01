@@ -301,7 +301,7 @@ function validate() {
 function handleSubmit() {
   if (!validate()) return;
   const code = document.getElementById("inp-code").value.trim(); const name = selectedCode ? PRODUCTS[selectedCode] || code : code;
-  const qty = parseInt(document.getElementById("inp-qty").value); const user = document.getElementById("inp-user").value;
+  const qty = parseInt(document.getElementById("inp-qty").value) || 0; const user = document.getElementById("inp-user").value;
   const remark = currentTab === "receive" ? document.getElementById("inp-remark").value.trim() : "";
   let extra = "";
   if (currentTab === "withdraw") extra = withdrawType === "customer" ? "ลูกค้า: " + document.getElementById("inp-customer").value.trim() : "ยืม: " + document.getElementById("inp-borrow-note").value.trim();
@@ -368,7 +368,7 @@ function renderHistory() {
     return `<tr>
       <td style="color:#888;font-weight:600">${history.length - i}</td><td style="white-space:nowrap;font-size:11px">${r.dt}</td>
       <td>${typeBadge}</td><td><strong>${r.code}</strong></td><td style="max-width:200px;font-size:12px">${r.name}</td>
-      <td style="text-align:center;font-weight:700">${r.qty.toLocaleString()}</td><td>${r.user}</td><td style="font-size:12px">${extraBadge}</td>
+      <td style="text-align:center;font-weight:700">${(r.qty ?? 0).toLocaleString()}</td><td>${r.user}</td><td style="font-size:12px">${extraBadge}</td>
     </tr>`;
   }).join("");
 }
